@@ -4,7 +4,7 @@ Developed by Mavvix Software. Bilingual industrial corporate website, Next.js Ap
 
 ## Repository status
 
-Repository initialized for the v2.1 source import. This README is not the application: the full source and media package must still be imported before running the commands below.
+Partial v2.1 source import. Configuration, database layer, seed entrypoint and routing are present. Remaining implementation, content, tests and binary media must still be imported before the application can run.
 
 ## Runtime and verification (after source import)
 

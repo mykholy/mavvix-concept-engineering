@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+data/*.sqlite*
+public/uploads/
+data/uploads/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+coverage/
+playwright-report/
+test-results/
+offline-preview/
