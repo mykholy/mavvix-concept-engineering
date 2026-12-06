@@ -3,6 +3,26 @@ import assert from 'node:assert/strict';
 const base=process.env.SMOKE_URL||'http://127.0.0.1:3000';
 const browser=await chromium.launch({headless:true});
 try {
+
+ // Real mobile viewport regression: detect page zoom-out from offscreen RTL elements.
+ for(const width of [320,360,375,390,414])for(const lang of ['ar','en']){
+  const mobile=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  try{
+   for(const route of ['', '/contact','/quote']){
+    await mobile.goto(base+'/'+lang+route);
+    await mobile.evaluate(()=>document.fonts.ready);
+    const layout=await mobile.evaluate(()=>{
+     const vw=document.documentElement.clientWidth;
+     const honey=document.querySelector('.honeypot')?.getBoundingClientRect();
+     return {vw,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,visual:visualViewport.width,scale:visualViewport.scale,honey:honey?{left:honey.left,right:honey.right}:null,offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left < -2||r.right > vw+2)&&getComputedStyle(e).position!=='fixed'}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}))};
+    });
+    assert.ok(layout.scroll<=width+2&&layout.body<=width+2&&Math.abs(layout.visual-width)<=2&&Math.abs(layout.scale-1)<0.02,JSON.stringify({width,lang,route,...layout}));
+    if(layout.honey)assert.ok(layout.honey.left>=-1&&layout.honey.right<=width+1,JSON.stringify(layout));
+    console.log('Mobile viewport OK',lang,route||'/',width,layout.scroll,layout.scale);
+   }
+  }finally{await mobile.close()}
+ }
+
  for(const width of [320,375,390,414,768,1024,1280,1440])for(const lang of ['ar','en']){
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
