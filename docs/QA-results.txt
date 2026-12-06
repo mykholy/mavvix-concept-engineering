@@ -1,0 +1,106 @@
+
+> mavvix-concept-engineering@2.1.0 test
+> node --test scripts/test.mjs
+
+TAP version 13
+# (node:2877) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Missing ui
+# Invalid or duplicate record
+# Subtest: root redirects, AR/EN pages render, 404
+ok 1 - root redirects, AR/EN pages render, 404
+  ---
+  duration_ms: 104.32909
+  type: 'test'
+  ...
+# Subtest: admin unauthorized and bad credentials rejected
+ok 2 - admin unauthorized and bad credentials rejected
+  ---
+  duration_ms: 1.068438
+  type: 'test'
+  ...
+# Subtest: authenticated admin session and seed data
+ok 3 - authenticated admin session and seed data
+  ---
+  duration_ms: 6.285856
+  type: 'test'
+  ...
+# Subtest: quote validation, persistence and lead status
+ok 4 - quote validation, persistence and lead status
+  ---
+  duration_ms: 4.28635
+  type: 'test'
+  ...
+# Subtest: settings update persisted and reflected in public render
+ok 5 - settings update persisted and reflected in public render
+  ---
+  duration_ms: 9.518566
+  type: 'test'
+  ...
+# Subtest: project CRUD and duplicate validation
+ok 6 - project CRUD and duplicate validation
+  ---
+  duration_ms: 6.822029
+  type: 'test'
+  ...
+# Subtest: media upload, retrieval, invalid type rejected
+ok 7 - media upload, retrieval, invalid type rejected
+  ---
+  duration_ms: 9.634479
+  type: 'test'
+  ...
+# Subtest: admin audit history and origin checks
+ok 8 - admin audit history and origin checks
+  ---
+  duration_ms: 0.696202
+  type: 'test'
+  ...
+# Subtest: all seeded detail pages and media references
+ok 9 - all seeded detail pages and media references
+  ---
+  duration_ms: 123.928873
+  type: 'test'
+  ...
+# Subtest: homepage carousel, fourteen sections, footer, WhatsApp and content management
+ok 10 - homepage carousel, fourteen sections, footer, WhatsApp and content management
+  ---
+  duration_ms: 8.576673
+  type: 'test'
+  ...
+# Subtest: rich content output strips executable markup
+ok 11 - rich content output strips executable markup
+  ---
+  duration_ms: 4.613149
+  type: 'test'
+  ...
+# Subtest: seeder is idempotent, preserves CMS edits and enquiries
+ok 12 - seeder is idempotent, preserves CMS edits and enquiries
+  ---
+  duration_ms: 8.032201
+  type: 'test'
+  ...
+# Subtest: legacy settings upgrade safely, preserve custom values
+ok 13 - legacy settings upgrade safely, preserve custom values
+  ---
+  duration_ms: 5.323394
+  type: 'test'
+  ...
+# Subtest: invalid route and method rejected
+ok 14 - invalid route and method rejected
+  ---
+  duration_ms: 0.751341
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 450.34992
+
+HTTP smoke: 100 routes + assets/admin/404 passed on local Node preview.
+Next.js build: not executed; npm cache missing dependencies.
+Browser: navigation blocked by administrator; CI browser suite added but not executed.

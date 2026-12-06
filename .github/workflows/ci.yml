@@ -1,0 +1,40 @@
+name: CONCEPT CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ADMIN_PASSWORD: ci-test-password-only
+      SESSION_SECRET: ci-test-secret-not-for-production-000000
+      SQLITE_PATH: /tmp/concept-ci.sqlite
+      UPLOAD_PATH: /tmp/concept-ci-uploads
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run seed && npm run seed
+      - run: npm run build
+      - name: Production HTTP smoke test
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 > /tmp/concept-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/concept-server.log' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000/en >/dev/null && break; sleep 1; done
+          npm run test:smoke
+      - name: Install browser testing tools
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Production browser checks
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000 > /tmp/concept-browser.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/concept-browser.log' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:3000/en >/dev/null && break; sleep 1; done
+          node scripts/browser-check.mjs
